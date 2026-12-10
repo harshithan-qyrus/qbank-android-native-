@@ -11,4 +11,6 @@ class AccountRepository {
 
     fun getTransactions(accountId: String): List<Transaction> =
         MockDataSource.transactions.filter { it.accountId == accountId }
+
+    fun getAllTransactions(): List<Transaction> = MockDataSource.transactions
 }

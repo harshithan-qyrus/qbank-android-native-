@@ -46,11 +46,11 @@ object MockDataSource {
     )
 
     val transactions = listOf(
-        Transaction("txn-1", "acc-savings-01", "Grocery Mart", "Today, 9:14 AM", Money(142000), TransactionDirection.DEBIT),
-        Transaction("txn-2", "acc-savings-01", "Salary credit", "Yesterday", Money(9_00000), TransactionDirection.CREDIT),
-        Transaction("txn-3", "acc-savings-01", "Electricity bill", "2 days ago", Money(210000), TransactionDirection.DEBIT),
-        Transaction("txn-4", "acc-current-01", "Vendor payout", "3 days ago", Money(1_20000), TransactionDirection.DEBIT),
-        Transaction("txn-5", "acc-salary-01", "Monthly salary", "5 days ago", Money(9_02000), TransactionDirection.CREDIT),
+        Transaction("txn-1", "acc-savings-01", "Grocery Mart", "Today, 9:14 AM", Money(142000), TransactionDirection.DEBIT, "Groceries"),
+        Transaction("txn-2", "acc-savings-01", "Salary credit", "Yesterday", Money(9_00000), TransactionDirection.CREDIT, "Income"),
+        Transaction("txn-3", "acc-savings-01", "Electricity bill", "2 days ago", Money(210000), TransactionDirection.DEBIT, "Utilities"),
+        Transaction("txn-4", "acc-current-01", "Vendor payout", "3 days ago", Money(1_20000), TransactionDirection.DEBIT, "Business"),
+        Transaction("txn-5", "acc-salary-01", "Monthly salary", "5 days ago", Money(9_02000), TransactionDirection.CREDIT, "Income"),
     )
 
     val cards = listOf(

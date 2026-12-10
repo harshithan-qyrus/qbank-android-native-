@@ -23,6 +23,7 @@ import com.qyrus.qbank.android.ui.cards.CardDetailScreen
 import com.qyrus.qbank.android.ui.cards.CardsScreen
 import com.qyrus.qbank.android.ui.common.qbankApplication
 import com.qyrus.qbank.android.ui.home.HomeScreen
+import com.qyrus.qbank.android.ui.insights.InsightsScreen
 import com.qyrus.qbank.android.ui.offers.OfferDetailScreen
 import com.qyrus.qbank.android.ui.offers.OffersScreen
 import com.qyrus.qbank.android.ui.onboarding.OnboardingScreen
@@ -107,7 +108,11 @@ fun QBankNavGraph(navController: NavHostController = rememberNavController()) {
             AccountsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenAccount = { accountId -> navController.navigate(Routes.accountDetail(accountId)) },
+                onOpenInsights = { navController.navigate(Routes.INSIGHTS) },
             )
+        }
+        composable(Routes.INSIGHTS) {
+            InsightsScreen(onBack = { navController.popBackStack() })
         }
         composable(
             route = Routes.ACCOUNT_DETAIL,

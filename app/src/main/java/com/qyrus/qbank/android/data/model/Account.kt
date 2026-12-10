@@ -19,6 +19,7 @@ data class Transaction(
     val timestamp: String,
     val amount: Money,
     val direction: TransactionDirection,
+    val category: String = "General",
 )
 
 enum class TransactionDirection { CREDIT, DEBIT }

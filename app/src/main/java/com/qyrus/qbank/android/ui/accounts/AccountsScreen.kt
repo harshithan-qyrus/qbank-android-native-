@@ -10,7 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,10 +27,18 @@ import com.qyrus.qbank.android.ui.common.QBankScreenScaffold
 import com.qyrus.qbank.android.ui.common.rememberViewModel
 
 @Composable
-fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit) {
+fun AccountsScreen(onBack: () -> Unit, onOpenAccount: (String) -> Unit, onOpenInsights: () -> Unit) {
     val viewModel = rememberViewModel { app -> AccountsViewModel(app.accountRepository) }
 
-    QBankScreenScaffold(title = "Accounts", onBack = onBack) { padding ->
+    QBankScreenScaffold(
+        title = "Accounts",
+        onBack = onBack,
+        actions = {
+            IconButton(onClick = onOpenInsights) {
+                Icon(Icons.Filled.Insights, contentDescription = "Spending insights")
+            }
+        },
+    ) { padding ->
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 12.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
