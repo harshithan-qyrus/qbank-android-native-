@@ -16,10 +16,14 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +36,16 @@ import com.qyrus.qbank.android.ui.common.rememberViewModel
 fun BeneficiariesScreen(onBack: () -> Unit, onAddBeneficiary: () -> Unit) {
     val viewModel = rememberViewModel { app -> BeneficiaryViewModel(app.beneficiaryRepository) }
     val beneficiaries by viewModel.beneficiaries.collectAsState()
+    var query by remember { mutableStateOf("") }
+    val filteredBeneficiaries = remember(beneficiaries, query) {
+        if (query.isBlank()) {
+            beneficiaries
+        } else {
+            beneficiaries.filter {
+                it.name.contains(query, ignoreCase = true) || it.nickname.contains(query, ignoreCase = true)
+            }
+        }
+    }
 
     QBankScreenScaffold(
         title = "Beneficiaries",
@@ -46,7 +60,16 @@ fun BeneficiariesScreen(onBack: () -> Unit, onAddBeneficiary: () -> Unit) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 12.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(beneficiaries, key = { it.id }) { beneficiary ->
+            item {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    label = { Text("Search beneficiaries") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            items(filteredBeneficiaries, key = { it.id }) { beneficiary ->
                 Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.padding(16.dp).fillMaxWidth(),
