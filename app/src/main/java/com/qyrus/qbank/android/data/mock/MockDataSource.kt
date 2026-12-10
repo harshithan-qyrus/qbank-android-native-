@@ -5,6 +5,7 @@ import com.qyrus.qbank.android.data.model.AccountType
 import com.qyrus.qbank.android.data.model.Card
 import com.qyrus.qbank.android.data.model.CardNetwork
 import com.qyrus.qbank.android.data.model.Money
+import com.qyrus.qbank.android.data.model.Notification
 import com.qyrus.qbank.android.data.model.Offer
 import com.qyrus.qbank.android.data.model.Transaction
 import com.qyrus.qbank.android.data.model.TransactionDirection
@@ -100,6 +101,30 @@ object MockDataSource {
             description = "Save on the latest electronics when you check out using QPay.",
             savings = Money(80000),
             expiresOn = "20 Dec 2026",
+        ),
+    )
+
+    val notifications = listOf(
+        Notification(
+            id = "notif-1",
+            title = "Salary credited",
+            message = "₹9,02,000 was credited to your Salary Account.",
+            timestamp = "Today, 9:00 AM",
+            read = false,
+        ),
+        Notification(
+            id = "notif-2",
+            title = "New offer available",
+            message = "Flat ₹500 cashback on your next TravelEase booking.",
+            timestamp = "Yesterday",
+            read = false,
+        ),
+        Notification(
+            id = "notif-3",
+            title = "Card payment due",
+            message = "Your QBank Rewards Credit bill is due in 3 days.",
+            timestamp = "2 days ago",
+            read = true,
         ),
     )
 }
