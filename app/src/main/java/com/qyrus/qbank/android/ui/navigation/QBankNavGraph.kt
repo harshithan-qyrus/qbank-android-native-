@@ -26,6 +26,7 @@ import com.qyrus.qbank.android.ui.home.HomeScreen
 import com.qyrus.qbank.android.ui.offers.OfferDetailScreen
 import com.qyrus.qbank.android.ui.offers.OffersScreen
 import com.qyrus.qbank.android.ui.onboarding.OnboardingScreen
+import com.qyrus.qbank.android.ui.profile.ProfileScreen
 import com.qyrus.qbank.android.ui.splash.SplashScreen
 import com.qyrus.qbank.android.ui.transfers.TransferFormScreen
 import com.qyrus.qbank.android.ui.transfers.TransferReviewScreen
@@ -95,6 +96,18 @@ fun QBankNavGraph(navController: NavHostController = rememberNavController()) {
                 onOpenBeneficiaries = { navController.navigate(Routes.BENEFICIARIES) },
                 onOpenCards = { navController.navigate(Routes.CARDS) },
                 onOpenOffers = { navController.navigate(Routes.OFFERS) },
+                onOpenProfile = { navController.navigate(Routes.PROFILE) },
+                onSignedOut = {
+                    navController.navigate(Routes.AUTH) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+            )
+        }
+
+        composable(Routes.PROFILE) {
+            ProfileScreen(
+                onBack = { navController.popBackStack() },
                 onSignedOut = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(Routes.HOME) { inclusive = true }

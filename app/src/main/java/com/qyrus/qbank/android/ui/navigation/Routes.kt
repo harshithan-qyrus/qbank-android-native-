@@ -24,4 +24,6 @@ object Routes {
     const val OFFERS = "offers"
     const val OFFER_DETAIL = "offers/{offerId}"
     fun offerDetail(offerId: String) = "offers/$offerId"
+
+    const val PROFILE = "profile"
 }

@@ -14,10 +14,12 @@ import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocalOffer
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,6 +41,7 @@ fun HomeScreen(
     onOpenBeneficiaries: () -> Unit,
     onOpenCards: () -> Unit,
     onOpenOffers: () -> Unit,
+    onOpenProfile: () -> Unit,
     onSignedOut: () -> Unit,
 ) {
     val viewModel = rememberViewModel { app ->
@@ -64,7 +67,12 @@ fun HomeScreen(
                 Text(text = "Hello, ${state.user?.name?.split(" ")?.first() ?: "there"}", fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(text = "Welcome back to QBank", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
             }
-            TextButton(onClick = viewModel::signOut) { Text("Sign out") }
+            Row {
+                IconButton(onClick = onOpenProfile) {
+                    Icon(Icons.Filled.Person, contentDescription = "Profile")
+                }
+                TextButton(onClick = viewModel::signOut) { Text("Sign out") }
+            }
         }
 
         Card(
