@@ -9,6 +9,8 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
+private const val SIMULATED_NETWORK_DELAY_MS = 900L
+
 class TransferRepository {
 
     suspend fun submit(draft: TransferDraft): Result<TransferReceipt> {
@@ -18,7 +20,8 @@ class TransferRepository {
         if (sourceAccountId == null || beneficiaryId == null || amountMinor == null || amountMinor <= 0) {
             return Result.failure(IllegalArgumentException("Choose a source, a beneficiary, and a positive amount."))
         }
-        delay(900)
+        // No real backend exists yet, so pace the UI as if a transfer actually went over the wire.
+        delay(SIMULATED_NETWORK_DELAY_MS)
         val receipt = TransferReceipt(
             referenceId = "TXN${UUID.randomUUID().toString().take(8).uppercase()}",
             sourceAccountId = sourceAccountId,
