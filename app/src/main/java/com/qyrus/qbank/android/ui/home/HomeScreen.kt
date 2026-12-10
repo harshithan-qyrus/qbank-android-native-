@@ -13,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.LocalOffer
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -38,11 +37,10 @@ fun HomeScreen(
     onOpenTransfer: () -> Unit,
     onOpenBeneficiaries: () -> Unit,
     onOpenCards: () -> Unit,
-    onOpenOffers: () -> Unit,
     onSignedOut: () -> Unit,
 ) {
     val viewModel = rememberViewModel { app ->
-        HomeViewModel(app.authRepository, app.accountRepository, app.cardRepository, app.offerRepository)
+        HomeViewModel(app.authRepository, app.accountRepository, app.cardRepository)
     }
     val state by viewModel.uiState.collectAsState()
 
@@ -91,7 +89,6 @@ fun HomeScreen(
         HomeSectionRow(Icons.Filled.SwapHoriz, "Transfers", "Send money to a saved beneficiary", onOpenTransfer)
         HomeSectionRow(Icons.Filled.Groups, "Beneficiaries", "Manage saved recipients", onOpenBeneficiaries)
         HomeSectionRow(Icons.Filled.CreditCard, "Cards", "${state.cardCount} cards on this account", onOpenCards)
-        HomeSectionRow(Icons.Filled.LocalOffer, "Offers", "${state.offerCount} offers available", onOpenOffers)
     }
 }
 

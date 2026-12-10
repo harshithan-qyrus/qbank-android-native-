@@ -23,8 +23,6 @@ import com.qyrus.qbank.android.ui.cards.CardDetailScreen
 import com.qyrus.qbank.android.ui.cards.CardsScreen
 import com.qyrus.qbank.android.ui.common.qbankApplication
 import com.qyrus.qbank.android.ui.home.HomeScreen
-import com.qyrus.qbank.android.ui.offers.OfferDetailScreen
-import com.qyrus.qbank.android.ui.offers.OffersScreen
 import com.qyrus.qbank.android.ui.onboarding.OnboardingScreen
 import com.qyrus.qbank.android.ui.splash.SplashScreen
 import com.qyrus.qbank.android.ui.transfers.TransferFormScreen
@@ -94,7 +92,6 @@ fun QBankNavGraph(navController: NavHostController = rememberNavController()) {
                 onOpenTransfer = { navController.navigate(TRANSFER_GRAPH) },
                 onOpenBeneficiaries = { navController.navigate(Routes.BENEFICIARIES) },
                 onOpenCards = { navController.navigate(Routes.CARDS) },
-                onOpenOffers = { navController.navigate(Routes.OFFERS) },
                 onSignedOut = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(Routes.HOME) { inclusive = true }
@@ -144,22 +141,6 @@ fun QBankNavGraph(navController: NavHostController = rememberNavController()) {
         ) { entry ->
             CardDetailScreen(
                 cardId = entry.arguments?.getString("cardId").orEmpty(),
-                onBack = { navController.popBackStack() },
-            )
-        }
-
-        composable(Routes.OFFERS) {
-            OffersScreen(
-                onBack = { navController.popBackStack() },
-                onOpenOffer = { offerId -> navController.navigate(Routes.offerDetail(offerId)) },
-            )
-        }
-        composable(
-            route = Routes.OFFER_DETAIL,
-            arguments = listOf(navArgument("offerId") { type = NavType.StringType }),
-        ) { entry ->
-            OfferDetailScreen(
-                offerId = entry.arguments?.getString("offerId").orEmpty(),
                 onBack = { navController.popBackStack() },
             )
         }

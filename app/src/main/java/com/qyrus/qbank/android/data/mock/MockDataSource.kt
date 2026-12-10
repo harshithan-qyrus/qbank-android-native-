@@ -5,7 +5,6 @@ import com.qyrus.qbank.android.data.model.AccountType
 import com.qyrus.qbank.android.data.model.Card
 import com.qyrus.qbank.android.data.model.CardNetwork
 import com.qyrus.qbank.android.data.model.Money
-import com.qyrus.qbank.android.data.model.Offer
 import com.qyrus.qbank.android.data.model.Transaction
 import com.qyrus.qbank.android.data.model.TransactionDirection
 
@@ -73,33 +72,6 @@ object MockDataSource {
             status = "ACTIVE",
             frozen = false,
             availableLimit = Money(5_50000),
-        ),
-    )
-
-    val offers = listOf(
-        Offer(
-            id = "offer-01",
-            title = "10% off on dining",
-            merchantName = "TastyBites",
-            description = "Get 10% instant savings when you pay with any QBank card at participating restaurants.",
-            savings = Money(15000),
-            expiresOn = "31 Dec 2026",
-        ),
-        Offer(
-            id = "offer-02",
-            title = "Flat ₹500 cashback",
-            merchantName = "TravelEase",
-            description = "Book flights or hotels and receive flat cashback credited within 7 days.",
-            savings = Money(50000),
-            expiresOn = "15 Jan 2027",
-        ),
-        Offer(
-            id = "offer-03",
-            title = "5% off electronics",
-            merchantName = "GadgetHub",
-            description = "Save on the latest electronics when you check out using QPay.",
-            savings = Money(80000),
-            expiresOn = "20 Dec 2026",
         ),
     )
 }

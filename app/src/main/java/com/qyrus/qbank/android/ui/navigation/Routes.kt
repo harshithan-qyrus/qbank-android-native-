@@ -20,8 +20,4 @@ object Routes {
     const val CARDS = "cards"
     const val CARD_DETAIL = "cards/{cardId}"
     fun cardDetail(cardId: String) = "cards/$cardId"
-
-    const val OFFERS = "offers"
-    const val OFFER_DETAIL = "offers/{offerId}"
-    fun offerDetail(offerId: String) = "offers/$offerId"
 }
