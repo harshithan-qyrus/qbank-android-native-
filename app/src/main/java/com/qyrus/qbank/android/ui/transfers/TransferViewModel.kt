@@ -24,8 +24,15 @@ data class TransferUiState(
 ) {
     val selectedAccount: Account? get() = accounts.find { it.id == draft.sourceAccountId }
     val selectedBeneficiary: Beneficiary? get() = beneficiaries.find { it.id == draft.beneficiaryId }
-    val canReview: Boolean get() = draft.sourceAccountId != null && draft.beneficiaryId != null && (draft.amountMinor ?: 0) > 0
+    val amountExceedsLimit: Boolean get() = (draft.amountMinor ?: 0) > MAX_TRANSFER_AMOUNT_MINOR
+    val canReview: Boolean
+        get() = draft.sourceAccountId != null &&
+            draft.beneficiaryId != null &&
+            (draft.amountMinor ?: 0) > 0 &&
+            !amountExceedsLimit
 }
+
+const val MAX_TRANSFER_AMOUNT_MINOR = 500_000_00L
 
 class TransferViewModel(
     accountRepository: AccountRepository,

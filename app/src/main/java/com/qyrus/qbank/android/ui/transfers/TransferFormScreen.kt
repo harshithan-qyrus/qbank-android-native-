@@ -67,6 +67,12 @@ fun TransferFormScreen(storeOwner: ViewModelStoreOwner, onBack: () -> Unit, onRe
                         onValueChange = viewModel::updateAmount,
                         label = { Text("Amount (₹)") },
                         singleLine = true,
+                        isError = state.amountExceedsLimit,
+                        supportingText = if (state.amountExceedsLimit) {
+                            { Text("Transfers are limited to ₹${MAX_TRANSFER_AMOUNT_MINOR / 100} per transaction.") }
+                        } else {
+                            null
+                        },
                         modifier = Modifier.fillMaxWidth(),
                     )
                     OutlinedTextField(
